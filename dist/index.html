@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1b1d25" />
+    <meta name="description" content="Präzise Druckbögen für Flyer, Etiketten und Grafiken erstellen." />
+    <title>Druckbogen</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Druckbogen Startseite">
+        <span class="brand-mark" aria-hidden="true">▦</span>
+        <span>Druckbogen</span>
+      </a>
+      <p class="privacy-note"><span aria-hidden="true">◉</span> Deine Dateien bleiben auf diesem Gerät.</p>
+    </header>
+
+    <main id="top" class="app-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Präzise platzieren · sauber drucken</p>
+          <h1 id="page-title">Dein Druckbogen,<br /><em>deine Maße.</em></h1>
+          <p class="lede">Ordne Bilder oder PDF-Seiten auf einem frei konfigurierbaren Papierbogen an. Für Flyer, Labels und alles dazwischen.</p>
+        </div>
+        <div class="intro-stat" aria-label="Ausgabehinweis">
+          <span>Ausgabe</span>
+          <strong>PDF · PNG · JPG</strong>
+          <small>Maßhaltig bei 100 % Druck</small>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <aside class="controls" aria-label="Druckbogen Einstellungen">
+          <section class="control-section source-section">
+            <div class="section-heading">
+              <span class="section-number">01</span>
+              <h2>Motive</h2>
+            </div>
+            <label class="dropzone" id="dropzone" for="file-input">
+              <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,application/pdf" multiple />
+              <span class="drop-icon" aria-hidden="true">↑</span>
+              <strong>Dateien auswählen</strong>
+              <small>PNG, JPG, WEBP, SVG oder PDF</small>
+            </label>
+            <div id="asset-list" class="asset-list" aria-live="polite"></div>
+            <div class="field-grid layout-source-row">
+              <label class="field wide">
+                <span>Zellen füllen</span>
+                <select id="fill-mode">
+                  <option value="repeat">Ausgewähltes Motiv wiederholen</option>
+                  <option value="sequence">Motive der Reihe nach</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="control-section">
+            <div class="section-heading">
+              <span class="section-number">02</span>
+              <h2>Papier &amp; Einheiten</h2>
+            </div>
+            <div class="field-grid">
+              <label class="field wide">
+                <span>Papierformat</span>
+                <select id="paper-preset">
+                  <option value="210,297">A4 · Hochformat</option>
+                  <option value="297,210">A4 · Querformat</option>
+                  <option value="148,210">A5 · Hochformat</option>
+                  <option value="210,148">A5 · Querformat</option>
+                  <option value="297,420">A3 · Hochformat</option>
+                  <option value="420,297">A3 · Querformat</option>
+                  <option value="custom">Eigene Papiergröße</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Einheit</span>
+                <select id="unit">
+                  <option value="mm">mm</option>
+                  <option value="cm">cm</option>
+                  <option value="px">px (bei 300 DPI)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Orientierung</span>
+                <select id="orientation">
+                  <option value="portrait">Hochformat</option>
+                  <option value="landscape">Querformat</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Breite <i class="unit-label">mm</i></span>
+                <input id="paper-width" class="dimension-input" type="number" min="1" step="0.1" value="210" />
+              </label>
+              <label class="field">
+                <span>Höhe <i class="unit-label">mm</i></span>
+                <input id="paper-height" class="dimension-input" type="number" min="1" step="0.1" value="297" />
+              </label>
+            </div>
+          </section>
+
+          <section class="control-section">
+            <div class="section-heading">
+              <span class="section-number">03</span>
+              <h2>Raster</h2>
+              <button id="auto-fit" class="subtle-button" type="button">Maximal füllen</button>
+            </div>
+            <div class="field-grid">
+              <label class="field">
+                <span>Spalten</span>
+                <input id="columns" type="number" min="1" max="100" step="1" value="2" />
+              </label>
+              <label class="field">
+                <span>Zeilen</span>
+                <input id="rows" type="number" min="1" max="100" step="1" value="2" />
+              </label>
+              <label class="field">
+                <span>Objektbreite <i class="unit-label">mm</i></span>
+                <input id="item-width" class="dimension-input" type="number" min="0.1" step="0.1" value="95" />
+              </label>
+              <label class="field">
+                <span>Objekthöhe <i class="unit-label">mm</i></span>
+                <input id="item-height" class="dimension-input" type="number" min="0.1" step="0.1" value="135" />
+              </label>
+              <label class="field">
+                <span>Abstand X <i class="unit-label">mm</i></span>
+                <input id="gap-x" class="dimension-input" type="number" min="0" step="0.1" value="5" />
+              </label>
+              <label class="field">
+                <span>Abstand Y <i class="unit-label">mm</i></span>
+                <input id="gap-y" class="dimension-input" type="number" min="0" step="0.1" value="5" />
+              </label>
+              <label class="field wide">
+                <span>Bild einpassen</span>
+                <select id="fit-mode">
+                  <option value="contain">Vollständig sichtbar</option>
+                  <option value="cover">Fläche füllen (beschneiden)</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <section class="control-section">
+            <div class="section-heading">
+              <span class="section-number">04</span>
+              <h2>Druckbereich</h2>
+            </div>
+            <div class="margin-grid">
+              <label class="field"><span>Oben <i class="unit-label">mm</i></span><input id="margin-top" class="dimension-input" type="number" min="0" step="0.1" value="10" /></label>
+              <label class="field"><span>Rechts <i class="unit-label">mm</i></span><input id="margin-right" class="dimension-input" type="number" min="0" step="0.1" value="10" /></label>
+              <label class="field"><span>Unten <i class="unit-label">mm</i></span><input id="margin-bottom" class="dimension-input" type="number" min="0" step="0.1" value="10" /></label>
+              <label class="field"><span>Links <i class="unit-label">mm</i></span><input id="margin-left" class="dimension-input" type="number" min="0" step="0.1" value="10" /></label>
+            </div>
+            <label class="toggle-field">
+              <input id="center-grid" type="checkbox" checked />
+              <span class="toggle-ui" aria-hidden="true"></span>
+              <span>Raster deckungsgleich zentrieren</span>
+            </label>
+            <label class="toggle-field">
+              <input id="show-grid" type="checkbox" checked />
+              <span class="toggle-ui" aria-hidden="true"></span>
+              <span>Objektrahmen in Vorschau zeigen</span>
+            </label>
+            <label class="toggle-field">
+              <input id="show-safe-area" type="checkbox" checked />
+              <span class="toggle-ui" aria-hidden="true"></span>
+              <span>Druckbereich-Rahmen zeigen</span>
+            </label>
+          </section>
+
+          <section class="control-section output-section">
+            <div class="section-heading">
+              <span class="section-number">05</span>
+              <h2>Ausgabe</h2>
+            </div>
+            <div class="field-grid">
+              <label class="field">
+                <span>Format</span>
+                <select id="export-format">
+                  <option value="pdf">PDF</option>
+                  <option value="png">PNG</option>
+                  <option value="jpg">JPG</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Auflösung</span>
+                <select id="dpi">
+                  <option value="150">150 DPI</option>
+                  <option value="300" selected>300 DPI</option>
+                  <option value="600">600 DPI</option>
+                </select>
+              </label>
+            </div>
+            <label class="toggle-field">
+              <input id="cut-marks" type="checkbox" checked />
+              <span class="toggle-ui" aria-hidden="true"></span>
+              <span>Schnittmarken hinzufügen</span>
+            </label>
+            <div id="cut-mark-options" class="cut-mark-options">
+              <label class="field wide">
+                <span>Position der Schnittmarken</span>
+                <select id="cut-mark-mode">
+                  <option value="outer" selected>Nur an der Außenkante des Rasters</option>
+                  <option value="each">An jeder einzelnen Zelle</option>
+                </select>
+              </label>
+              <div class="field-grid compact-grid">
+                <label class="field">
+                  <span>Länge <i class="unit-label">mm</i></span>
+                  <input id="cut-mark-length" class="dimension-input" type="number" min="0.1" step="0.1" value="2.5" />
+                </label>
+                <label class="field">
+                  <span>Abstand <i class="unit-label">mm</i></span>
+                  <input id="cut-mark-offset" class="dimension-input" type="number" min="0" step="0.1" value="0.7" />
+                </label>
+                <label class="field wide">
+                  <span>Strichstärke <i class="unit-label">mm</i></span>
+                  <input id="cut-mark-width" class="dimension-input" type="number" min="0.05" step="0.05" value="0.3" />
+                </label>
+              </div>
+            </div>
+            <label class="toggle-field">
+              <input id="duplex" type="checkbox" />
+              <span class="toggle-ui" aria-hidden="true"></span>
+              <span>Vorder- &amp; Rückseite ausgeben</span>
+            </label>
+            <div id="duplex-options" class="duplex-options hidden">
+              <label class="field wide">
+                <span>Wendung im Drucker</span>
+                <select id="duplex-flip">
+                  <option value="long">An langer Kante wenden</option>
+                  <option value="short">An kurzer Kante wenden</option>
+                </select>
+              </label>
+              <label class="toggle-field compact">
+                <input id="back-rotate" type="checkbox" />
+                <span class="toggle-ui" aria-hidden="true"></span>
+                <span>Rückseite um 180° drehen</span>
+              </label>
+            </div>
+            <button id="export-button" class="export-button" type="button">
+              <span aria-hidden="true">↓</span> Druckbogen exportieren
+            </button>
+            <p id="export-status" class="export-status" aria-live="polite">Drucke im Dialog mit „Tatsächliche Größe“ oder „100 %“.</p>
+          </section>
+        </aside>
+
+        <section class="preview-panel" aria-label="Druckvorschau">
+          <div class="preview-toolbar">
+            <div>
+              <p class="eyebrow">Live-Vorschau</p>
+              <strong id="sheet-caption">A4 · 210 × 297 mm</strong>
+            </div>
+            <div id="fit-status" class="fit-status">4 Objekte · passend</div>
+          </div>
+          <div class="preview-stage">
+            <div id="sheet" class="sheet" aria-label="Druckbogen Vorschau">
+              <div id="safe-area" class="safe-area"></div>
+              <div id="grid-layer" class="grid-layer"></div>
+              <div id="empty-sheet" class="empty-sheet">
+                <span aria-hidden="true">▧</span>
+                <strong>Motiv hinzufügen</strong>
+                <small>Danach siehst du deinen Druckbogen hier.</small>
+              </div>
+            </div>
+          </div>
+          <div class="preview-footer">
+            <span><i class="legend swatch"></i> Druckbereich</span>
+            <span><i class="legend line"></i> Schnittmarken im Export</span>
+            <span id="page-count">1 Seite</span>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <template id="asset-template">
+      <article class="asset-item">
+        <button class="asset-select" type="button" title="Motiv auswählen">
+          <span class="asset-thumb"></span>
+          <span class="asset-meta"><strong></strong><small></small></span>
+        </button>
+        <label class="pdf-page hidden"><span>Seite</span><input type="number" min="1" step="1" value="1" /></label>
+        <button class="asset-remove" type="button" title="Motiv entfernen" aria-label="Motiv entfernen">×</button>
+      </article>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+.netlify/
+.openai/
+.sites-checkout/
+node_modules/
